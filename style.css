@@ -110,14 +110,29 @@ h1 {
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 
 /* ---------- sections ---------- */
+/* Content is aligned with the name (h1). On wide screens the section label
+   sits in the left margin, right-aligned against the content column. */
 .block {
-  display: grid; grid-template-columns: 150px 1fr; gap: 32px;
+  display: grid; grid-template-columns: 1fr; gap: 18px;
   padding: 44px 0; border-top: 1px solid var(--line);
 }
 h2 {
-  margin: 4px 0 0; font-size: .74rem; font-weight: 600; letter-spacing: .12em;
+  margin: 0; font-size: .74rem; font-weight: 600; letter-spacing: .12em;
   text-transform: uppercase; color: var(--muted);
-  position: sticky; top: 84px; align-self: start;
+}
+@media (min-width: 1180px) {
+  .block {
+    --label: 150px; --gap: 36px;
+    grid-template-columns: var(--label) minmax(0, 1fr); column-gap: var(--gap);
+    margin-left: calc(-1 * (var(--label) + var(--gap)));
+  }
+  .block > h2 {
+    text-align: right; padding-top: 9px;          /* sits on the first title's line */
+    position: sticky; top: 84px; align-self: start;
+  }
+  /* keep the separator line only under the content column */
+  .block { border-top: 0; background:
+    linear-gradient(var(--line), var(--line)) no-repeat right top / calc(100% - var(--label) - var(--gap)) 1px; }
 }
 
 .items { display: flex; flex-direction: column; gap: 30px; }
@@ -192,8 +207,7 @@ details summary::-webkit-details-marker { display: none; }
   .hero { grid-template-columns: 1fr; padding: 48px 0 36px; gap: 28px; }
   .portrait { width: 112px; order: -1; }
   .portrait span { font-size: 2.3rem; }
-  .block { grid-template-columns: 1fr; gap: 18px; padding: 36px 0; }
-  h2 { position: static; }
+  .block { padding: 36px 0; }
   .plain li { flex-direction: column; gap: 2px; }
   .plain li span { text-align: left; white-space: normal; }
 }
