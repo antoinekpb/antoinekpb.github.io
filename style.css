@@ -83,7 +83,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 }
 h1 {
   font-family: var(--serif); font-weight: 400;
-  font-size: clamp(2.5rem, 6.2vw, 3.9rem); line-height: 1.05; letter-spacing: -.01em;
+  font-size: clamp(2.2rem, 5.5vw, 3.3rem); line-height: 1.05; letter-spacing: -.01em;
   margin: 0 0 24px;
 }
 .lede { font-size: 1.18rem; line-height: 1.55; margin: 0 0 14px; }
