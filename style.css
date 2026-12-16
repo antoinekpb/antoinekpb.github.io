@@ -4,6 +4,18 @@
    To restyle: change the variables in :root below.
    ========================================================== */
 
+/* Palatino: uses the visitor's installed Palatino if present (Mac, Windows, iOS),
+   otherwise downloads TeX Gyre Pagella, a free Palatino clone (GUST Font License). */
+@font-face { font-family: "Palatino Site"; font-style: normal; font-weight: 400; font-display: swap;
+  src: local("Palatino Linotype"), local("PalatinoLinotype-Roman"), local("Palatino"), local("Palatino-Roman"),
+       url("assets/fonts/pagella-regular.woff2") format("woff2"); }
+@font-face { font-family: "Palatino Site"; font-style: italic; font-weight: 400; font-display: swap;
+  src: local("Palatino Linotype Italic"), local("PalatinoLinotype-Italic"), local("Palatino-Italic"),
+       url("assets/fonts/pagella-italic.woff2") format("woff2"); }
+@font-face { font-family: "Palatino Site"; font-style: normal; font-weight: 500 700; font-display: swap;
+  src: local("Palatino Linotype Bold"), local("PalatinoLinotype-Bold"), local("Palatino-Bold"),
+       url("assets/fonts/pagella-bold.woff2") format("woff2"); }
+
 :root {
   --bg:      #ffffff;
   --surface: #f5f7fc;   /* very light blue tint for cards and chips */
@@ -13,7 +25,7 @@
   --accent:  #003299;   /* ECB blue */
   --accent-soft: #00329912;
 
-  --serif: "Palatino Linotype", Palatino, "Book Antiqua", "TeX Gyre Pagella", "URW Palladio L", P052, Georgia, serif;
+  --serif: "Palatino Site", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans:  "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --max: 820px;
